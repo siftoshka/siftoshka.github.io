@@ -1,0 +1,14 @@
+---
+/**
+ * Responsive bento board:
+ *  - mobile: single column
+ *  - tablet (md): 2 columns
+ *  - desktop (lg): 4 columns with dense packing and uniform minimum row height
+ */
+---
+
+<div
+  class="grid grid-flow-dense grid-cols-1 gap-4 md:grid-cols-2 lg:auto-rows-[minmax(11rem,auto)] lg:grid-cols-4"
+>
+  <slot />
+</div>

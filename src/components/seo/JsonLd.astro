@@ -1,0 +1,33 @@
+---
+import { profile } from '../../content/profile';
+import { socials } from '../../content/socials';
+import { experience } from '../../content/experience';
+
+const [locality, country] = profile.location.split(', ');
+const current = experience[0];
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: profile.name,
+  alternateName: profile.handle,
+  url: profile.site,
+  image: new URL(profile.avatar, profile.site).href,
+  email: `mailto:${profile.email}`,
+  jobTitle: profile.role,
+  description: profile.bio,
+  address: {
+    '@type': 'PostalAddress',
+    addressLocality: locality,
+    addressCountry: country,
+  },
+  worksFor: {
+    '@type': 'Organization',
+    name: current.company,
+    url: current.url,
+  },
+  sameAs: socials.filter((social) => !social.url.startsWith('mailto:')).map((social) => social.url),
+};
+---
+
+<script type="application/ld+json" set:html={JSON.stringify(schema)} />

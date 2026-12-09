@@ -1,0 +1,40 @@
+---
+import { education } from '../../content/education';
+import Icon from '../icons/Icon.astro';
+import BentoCard from './BentoCard.astro';
+
+interface Props {
+  class?: string;
+  delay?: number;
+}
+
+const { class: className, delay } = Astro.props;
+---
+
+<BentoCard class={className} delay={delay}>
+  <h2 class="card-title">
+    <Icon name="cap" class="h-4 w-4" />
+    Education
+  </h2>
+  <ul class="mt-4 grid gap-4 sm:grid-cols-2">
+    {
+      education.map((entry) => (
+        <li>
+          <p class="text-xs text-zinc-500 dark:text-zinc-400">
+            {entry.start} — {entry.end}
+          </p>
+          <h3 class="mt-0.5 text-sm font-semibold">{entry.degree}</h3>
+          <a
+            href={entry.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="text-sm text-emerald-700 hover:underline dark:text-accent"
+          >
+            {entry.school}
+          </a>
+          <p class="text-xs text-zinc-400 dark:text-zinc-500">{entry.location}</p>
+        </li>
+      ))
+    }
+  </ul>
+</BentoCard>

@@ -1,0 +1,62 @@
+@import 'tailwindcss';
+
+/* Class-based dark mode (dark is the default, toggled on <html>). */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Design tokens — single source of truth for the visual language. */
+@theme {
+  /* Android green as a nod to the craft. */
+  --color-accent: #3ddc84;
+  --font-sans:
+    ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue',
+    Arial, sans-serif;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@layer base {
+  body {
+    @apply bg-zinc-100 font-sans text-zinc-900 antialiased dark:bg-zinc-950 dark:text-zinc-100;
+  }
+
+  ::selection {
+    @apply bg-accent/30;
+  }
+}
+
+@layer components {
+  /* Entrance animation. `backwards` fill keeps the pre-delay state hidden
+     but releases the transform afterwards so hover lifts still work. */
+  .bento-card {
+    animation: rise 0.55s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+    animation-delay: var(--delay, 0ms);
+  }
+
+  .card-title {
+    @apply flex items-center gap-2 text-xs font-semibold tracking-wider uppercase text-zinc-500 dark:text-zinc-400;
+  }
+
+  .chip {
+    @apply inline-flex items-center rounded-full border border-zinc-200 bg-zinc-50 px-2.5 py-0.5 text-xs font-medium text-zinc-600 dark:border-zinc-700 dark:bg-zinc-800/60 dark:text-zinc-300;
+  }
+}
+
+/* Accessibility: honour reduced-motion preferences. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

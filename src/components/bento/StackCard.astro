@@ -1,0 +1,35 @@
+---
+import { stack } from '../../content/stack';
+import Icon from '../icons/Icon.astro';
+import BentoCard from './BentoCard.astro';
+
+interface Props {
+  class?: string;
+  delay?: number;
+}
+
+const { class: className, delay } = Astro.props;
+---
+
+<BentoCard class={className} delay={delay}>
+  <h2 class="card-title">
+    <Icon name="code" class="h-4 w-4" />
+    Tech Stack
+  </h2>
+  <div class="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+    {
+      stack.map((group) => (
+        <div>
+          <h3 class="text-xs font-medium text-zinc-400 dark:text-zinc-500">
+            {group.label}
+          </h3>
+          <ul class="mt-1.5 flex flex-wrap gap-1.5">
+            {group.skills.map((skill) => (
+              <li class="chip">{skill}</li>
+            ))}
+          </ul>
+        </div>
+      ))
+    }
+  </div>
+</BentoCard>

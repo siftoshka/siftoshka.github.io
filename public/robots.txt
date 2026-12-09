@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://siftoshka.github.io/sitemap-index.xml

@@ -1,0 +1,67 @@
+---
+import '../styles/global.css';
+import MetaTags from '../components/seo/MetaTags.astro';
+import JsonLd from '../components/seo/JsonLd.astro';
+import ThemeToggle from '../components/bento/ThemeToggle.astro';
+import { profile } from '../content/profile';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const { title, description } = Astro.props;
+---
+
+<!doctype html>
+<html lang="en" class="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <MetaTags title={title} description={description} />
+    <JsonLd />
+    <script is:inline>
+      // Apply the saved theme before first paint to avoid a flash (default: dark).
+      const theme = localStorage.getItem('theme') ?? 'dark';
+      document.documentElement.classList.toggle('dark', theme !== 'light');
+    </script>
+  </head>
+  <body class="min-h-screen">
+    <div
+      class="mx-auto flex min-h-screen w-full max-w-6xl flex-col px-4 py-6 sm:px-6 lg:px-8"
+    >
+      <header class="mb-6 flex items-center justify-between">
+        <a href="/" class="text-sm font-bold tracking-tight" aria-label="Home">
+          <span class="text-emerald-600 dark:text-accent">sift</span>oshka
+        </a>
+        <ThemeToggle />
+      </header>
+
+      <main class="flex-1">
+        <slot />
+      </main>
+
+      <footer
+        class="mt-8 flex flex-col items-center justify-between gap-2 text-xs text-zinc-500 sm:flex-row dark:text-zinc-500"
+      >
+        <p>© {new Date().getFullYear()} {profile.name}. All rights reserved.</p>
+        <p>
+          Built with
+          <a
+            href="https://astro.build"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="font-medium hover:text-emerald-700 dark:hover:text-accent">Astro</a
+          >
+          &
+          <a
+            href="https://tailwindcss.com"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="font-medium hover:text-emerald-700 dark:hover:text-accent">Tailwind CSS</a
+          >
+        </p>
+      </footer>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,56 @@
+---
+import { experience } from '../../content/experience';
+import Icon from '../icons/Icon.astro';
+import BentoCard from './BentoCard.astro';
+
+interface Props {
+  class?: string;
+  delay?: number;
+  /** Highlights shown per role in the tile (full list lives in the data layer). */
+  maxHighlights?: number;
+}
+
+const { class: className, delay, maxHighlights = 2 } = Astro.props;
+---
+
+<BentoCard class={className} delay={delay}>
+  <h2 class="card-title">
+    <Icon name="briefcase" class="h-4 w-4" />
+    Experience
+  </h2>
+  <ol class="mt-4 space-y-5 border-l border-zinc-200 pl-4 dark:border-zinc-700">
+    {
+      experience.map((job) => (
+        <li class="relative">
+          <span class="absolute top-1.5 -left-[22px] h-2.5 w-2.5 rounded-full border-2 border-white bg-accent dark:border-zinc-900" />
+          <p class="text-xs text-zinc-500 dark:text-zinc-400">
+            {job.start} — {job.end ?? 'Present'}
+          </p>
+          <h3 class="mt-0.5 text-sm font-semibold">
+            {job.role}
+            <span class="font-normal text-zinc-400"> · </span>
+            <a
+              href={job.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="text-emerald-700 hover:underline dark:text-accent"
+            >
+              {job.company}
+            </a>
+          </h3>
+          <p class="text-xs text-zinc-400 dark:text-zinc-500">{job.location}</p>
+          <ul class="mt-1.5 space-y-1 text-xs leading-relaxed text-zinc-600 dark:text-zinc-400">
+            {job.highlights.slice(0, maxHighlights).map((highlight) => (
+              <li class="flex gap-1.5">
+                <span class="text-accent" aria-hidden="true">
+                  ▸
+                </span>
+                {highlight}
+              </li>
+            ))}
+          </ul>
+        </li>
+      ))
+    }
+  </ol>
+</BentoCard>
