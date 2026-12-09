@@ -6,7 +6,7 @@ interface Props {
   description?: string;
 }
 
-const title = Astro.props.title ?? `${profile.name} — Android Developer`;
+const title = Astro.props.title ?? `${profile.name} 👋`;
 const description = Astro.props.description ?? profile.bio;
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
 const ogImage = new URL(profile.avatar, Astro.site).href;

@@ -30,10 +30,7 @@ const { title, description } = Astro.props;
     <div
       class="mx-auto flex min-h-screen w-full max-w-6xl flex-col px-4 py-6 sm:px-6 lg:px-8"
     >
-      <header class="mb-6 flex items-center justify-between">
-        <a href="/" class="text-sm font-bold tracking-tight" aria-label="Home">
-          <span class="text-emerald-600 dark:text-accent">sift</span>oshka
-        </a>
+      <header class="mb-6 flex items-center justify-end">
         <ThemeToggle />
       </header>
 
@@ -46,20 +43,19 @@ const { title, description } = Astro.props;
       >
         <p>© {new Date().getFullYear()} {profile.name}. All rights reserved.</p>
         <p>
-          Built with
+          Built with{' '}
           <a
             href="https://astro.build"
             target="_blank"
             rel="noopener noreferrer"
             class="font-medium hover:text-emerald-700 dark:hover:text-accent">Astro</a
-          >
-          &
+          >{' '}
+          &{' '}
           <a
             href="https://tailwindcss.com"
             target="_blank"
             rel="noopener noreferrer"
-            class="font-medium hover:text-emerald-700 dark:hover:text-accent">Tailwind CSS</a
-          >
+            class="font-medium hover:text-emerald-700 dark:hover:text-accent">Tailwind CSS</a>
         </p>
       </footer>
     </div>

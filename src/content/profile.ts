@@ -19,7 +19,7 @@ export interface Profile {
 export const profile: Profile = {
   name: 'Azad Mamiyev',
   handle: 'siftoshka',
-  role: 'Senior Software Engineer · Android',
+  role: 'Senior Software Engineer',
   tagline: 'Eat, Sleep, Code, Repeat',
   bio: 'Android developer with 5 years of experience designing, developing, and maintaining apps across product companies, startups, and consulting agencies. I ship features with A/B testing, build Bitrise pipelines, write tests, and enjoy refactoring and optimizing existing code.',
   location: 'Baku, Azerbaijan',
